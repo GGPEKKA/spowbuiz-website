@@ -27,6 +27,7 @@ contactForm.addEventListener('submit', async event => {
     return;
   }
 
+  contactForm.elements.subject.value = `Neue Anfrage: ${contactTopic.value}`;
   contactSubmit.disabled = true;
   contactStatus.textContent = 'Deine Anfrage wird übermittelt …';
   try {
@@ -82,25 +83,25 @@ function answerChat(question) {
   const text = question.toLocaleLowerCase('de');
   let answer;
   if (/wie lange|dauer|wann|frist|garantie|vertrag|kündig|kuendig|zahlungs|rechnung|mein projekt|meine idee/.test(text)) {
-    answer = 'Das hängt von deinem individuellen Anliegen ab. Bitte nutze das Kontaktformular, damit wir deine Frage persönlich beantworten können.';
+    answer = 'Zeitplan, Vertrag oder Rechnung hängen vom Projekt ab. Schreib uns kurz über das Kontaktformular, dann klären wir es konkret.';
   } else if (/kontakt|erreich|anfrage|erstgespräch|termin|e-?mail|telefon/.test(text)) {
-    answer = 'Für dein Projekt kannst du uns über das Kontaktformular oder direkt per E-Mail schreiben. Auf der Seite bieten wir ein kostenloses Erstgespräch von 30 Minuten an.';
+    answer = 'Schreib uns über das Formular oder direkt an kontakt.spow.buiz@gmail.com. Das erste Gespräch dauert 30 Minuten und ist kostenlos.';
   } else if (/preis|kost|budget|teuer|günstig|guenstig|euro|€/.test(text)) {
-    answer = 'Die Preise und Paketoptionen stehen im Abschnitt „Preise“. Alle Preise sind netto zzgl. USt. Welches Paket zu deinem Projekt passt, besprechen wir gerne persönlich.';
+    answer = 'Die Preise stehen im Abschnitt „Preise“ und verstehen sich netto zzgl. USt. Wenn dein Vorhaben nicht genau zu einem Paket passt, besprechen wir den Umfang persönlich.';
   } else if (/ablauf|prozess|zusammenarbeit|wie (funktioniert|arbeitet|läuft|laeuft|geht)/.test(text)) {
-    answer = 'Unser Prozess hat vier Schritte: verstehen, ausrichten, umsetzen und auf Wunsch weiter optimieren. Im Abschnitt „Ablauf“ findest du mehr dazu.';
+    answer = 'Wir starten mit deinen Zielen, legen gemeinsam die Richtung fest und setzen den passenden Teil um – von Branding bis Website. Mehr dazu steht unter „Ablauf“.';
   } else if (/webdesign|website|webseite|homepage|one.?pager/.test(text)) {
-    answer = 'Wir gestalten individuelle, responsive Websites mit klarer Struktur, SEO-Basis und Fokus auf Anfragen. Die Optionen findest du unter „Preise“.';
+    answer = 'Wir gestalten Websites, die dein Angebot verständlich erklären und auf dem Handy genauso gut funktionieren wie am Desktop. Die Pakete stehen unter „Preise“.';
   } else if (/logo|branding|identität|identitaet|brand identity/.test(text)) {
-    answer = 'Bei Logo & Branding reicht das Angebot vom Logo-Refresh bis zur visuellen Identität mit Farben, Typografie und Brand Guide. Die Pakete stehen unter „Preise“.';
+    answer = 'Bei Logo & Branding reicht das Angebot vom Logo-Refresh bis zum vollständigen visuellen System mit Farben und Schriften. Die Details stehen unter „Preise“.';
   } else if (/content|social media|social-media|redaktionsplan/.test(text)) {
-    answer = 'Unsere Content-Planung umfasst je nach Paket Ideen, Hooks, Captions und einen Redaktionskalender. Die Details findest du unter „Leistungen“ und „Preise“.';
+    answer = 'Je nach Paket bekommst du Themen, Ideen, Texte und einen Redaktionskalender. Die Details findest du unter „Leistungen“ und „Preise“.';
   } else if (/analyse|audit|strategie|positionierung|roadmap/.test(text)) {
-    answer = 'Wir analysieren Marke, Zielgruppe, Wettbewerb und digitalen Auftritt. Die Strategie kann Positionierung, Kanäle und eine 90-Tage-Roadmap umfassen.';
+    answer = 'Wir schauen auf Marke, Zielgruppe, Wettbewerb und deinen bisherigen Auftritt. Daraus leiten wir konkrete nächste Schritte ab.';
   } else if (/leistung|angebot|macht ihr|bietet ihr|was macht|was bietet|service/.test(text)) {
-    answer = 'SPOW BUIZ unterstützt bei Brand-Analyse, Strategie, Content-Planung, Webdesign, Logo & Branding sowie laufender Betreuung. Unter „Leistungen“ stellen wir die Bereiche vor.';
+    answer = 'Wir unterstützen bei Analyse, Markenstrategie, Content-Planung, Webdesign und Branding – auf Wunsch auch mit laufender Betreuung. Alle Bereiche findest du unter „Leistungen“.';
   } else {
-    answer = 'Darauf habe ich keine passende automatische Antwort. Für deine individuelle Frage nutze bitte das Kontaktformular – dort hilft dir unser Team persönlich weiter.';
+    answer = 'Dazu habe ich hier keine passende Antwort. Schreib uns über das Kontaktformular – dann meldet sich unser Team persönlich.';
   }
   addChatMessage(question, 'question');
   addChatMessage(answer, 'answer');
@@ -126,8 +127,6 @@ chatWidget.hidden = false;
 
 const canvas = document.getElementById('network-background');
 const context = canvas.getContext('2d');
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-
 if (context) {
   const hubs = [
     [.85, -.2], [.7, -.9], [.55, -1.65], [.2, -2.05],
@@ -322,9 +321,7 @@ if (context) {
 
   function updateAnimation() {
     cancelAnimationFrame(frame);
-    if (reducedMotion.matches) {
-      draw(0);
-    } else if (!document.hidden) {
+    if (!document.hidden) {
       frame = requestAnimationFrame(animate);
     }
   }
@@ -332,6 +329,5 @@ if (context) {
   resize();
   updateAnimation();
   window.addEventListener('resize', resize);
-  reducedMotion.addEventListener('change', updateAnimation);
   document.addEventListener('visibilitychange', updateAnimation);
 }
