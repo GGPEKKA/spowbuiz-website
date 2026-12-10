@@ -130,16 +130,20 @@ h2{font-size:clamp(2.7rem,5vw,4.7rem);line-height:1.08;letter-spacing:-.055em;ma
 .tags span{border:1px solid #b48aff38;border-radius:3px;padding:5px 8px;background:#b48aff0d}
 .work-grid{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:14px}
 .work-grid figure{position:relative;overflow:hidden;margin:0;border:1px solid #c5a1ff32;border-radius:10px;background:#15101d}
-.work-grid img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover}
+.work-grid figure img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover}
 .work-grid figcaption{display:flex;flex-direction:column;gap:4px;padding:16px 18px}
 .work-grid figcaption span,.work-label{color:#c9a5f8;font-size:11px;font-weight:700;letter-spacing:.12em}
 .work-grid figcaption strong{font-size:15px}
-.work-note{display:flex;flex-direction:column;justify-content:center;padding:32px;border:1px solid #c5a1ff32;border-radius:10px;background:radial-gradient(circle at 100% 0%,#a85eff3d,transparent 55%),#191222}
+.work-note{display:flex;flex-direction:column;justify-content:flex-start;padding:32px;border:1px solid #c5a1ff32;border-radius:10px;background:radial-gradient(circle at 100% 0%,#a85eff3d,transparent 55%),#191222}
 .work-spark{color:#d6b3ff;font-size:42px}
 .work-label{margin:25px 0 12px}
 .work-note h3{font-size:clamp(1.7rem,2.7vw,2.6rem);line-height:1.12;letter-spacing:-.04em}
 .work-note h3 span{color:var(--purple)}
 .work-note>p:not(.work-label){color:#c1b6c8;font-size:14px;line-height:1.7}
+.work-social-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.work-social-links .price-link{justify-content:center;min-width:0;margin-top:22px;padding:9px 4px}
+.work-social-links .price-link-label{gap:5px;font-size:10px}
+.work-social-links .social-icon{width:16px;height:16px}
 .process{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .process::before{content:"";position:absolute;top:31px;left:8%;right:8%;height:1px;background:linear-gradient(90deg,#be8aff77,#ddb8ff,#be8aff77)}
 .process article{position:relative;min-width:0;margin-top:31px;padding:48px 23px 24px;border:1px solid #ffffff1c;border-radius:10px;background:linear-gradient(150deg,#241a30e8,#110e18ed);box-shadow:0 15px 40px #0003}
