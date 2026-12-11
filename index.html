@@ -4,11 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#09080d">
+  <script>document.documentElement.classList.add('js')</script>
   <meta name="description" content="SPOW BUIZ hilft Selbstständigen, Unternehmen und Creator:innen, Marke, Website und Content aufeinander abzustimmen.">
-  <title>SPOW BUIZ — Marke, Website &amp; Content</title>
+  <title>SPOW BUIZ – Marke, Website &amp; Content</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Icons: Lucide (https://lucide.dev), ISC-Lizenz, siehe assets/lucide-license.txt -->
   <a class="skip-link" href="#start">Zum Inhalt springen</a>
   <div class="ambient" aria-hidden="true">
     <div class="ambient-grid"></div>
@@ -21,15 +24,16 @@
   <header class="site-header">
     <div class="nav-wrap">
       <a class="brand" href="#start" aria-label="SPOW BUIZ – zur Startseite">
-        <span class="brand-mark" aria-hidden="true"><img src="assets/logo.png" alt=""></span>
-        <span>SPOW <strong>BUIZ</strong><small>MARKE &amp; DIGITAL</small></span>
+        <img class="brand-mark" src="assets/logo-mark.png" alt="" width="120" height="106">
+        <span class="brand-name">SPOW <strong>BUIZ</strong></span>
       </a>
-      <nav class="navigation" aria-label="Hauptnavigation">
+      <nav class="navigation" id="site-nav" aria-label="Hauptnavigation">
         <a href="#leistungen">Leistungen</a>
         <a href="#ablauf">Ablauf</a>
         <a href="#preise">Preise</a>
       </nav>
-      <a class="nav-cta" href="#kontakt">Projekt starten <span aria-hidden="true">↗</span></a>
+      <a class="nav-cta" href="#kontakt">Projekt starten</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-bars" aria-hidden="true"></span><span class="sr-only">Menü</span></button>
     </div>
   </header>
 
@@ -37,20 +41,22 @@
     <section class="hero container">
       <div class="hero-copy">
         <p class="eyebrow"><span class="status-dot"></span> MARKENSTRATEGIE · BRANDING · WEBDESIGN</p>
-        <h1>Damit klar ist,<br><span>was du machst.</span></h1>
+        <h1><span class="h1-line"><span>Damit klar ist,</span></span> <span class="h1-line"><span class="h1-accent">was du machst.</span></span></h1>
         <p class="hero-description">Wir helfen Selbstständigen, kleinen Unternehmen und Creator:innen, Angebot, Marke und Website auf eine Linie zu bringen.</p>
         <div class="actions">
           <a class="button button-primary" href="#kontakt">30 Minuten kennenlernen <span aria-hidden="true">↗</span></a>
           <a class="button button-text" href="#leistungen">Leistungen ansehen <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="hero-note"><span class="note-line"></span> VON DER POSITIONIERUNG BIS ZUM FERTIGEN AUFTRITT.</div>
+        <div class="hero-note"><span class="note-line"></span> FESTE PAKETE AB 490 € NETTO</div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="art-orbit orbit-one"></div>
-        <div class="art-orbit orbit-two"></div>
-        <div class="art-glow"></div>
-        <div class="art-grid"></div>
+      <div class="hero-art">
+        <div class="art-orbit orbit-one" aria-hidden="true"></div>
+        <div class="art-orbit orbit-two" aria-hidden="true"></div>
+        <div class="art-glow" aria-hidden="true"></div>
+        <div class="art-grid" aria-hidden="true"></div>
         <div class="laptop">
+          <div class="laptop-tilt" aria-hidden="true">
+          <div class="laptop-model">
           <div class="laptop-screen">
             <div class="screen-camera"></div>
             <div class="screen-content">
@@ -78,11 +84,13 @@
               <div class="screen-footer"><span>KLARHEIT · HALTUNG · WIEDERERKENNUNG</span><span>SPOW BUIZ ↗</span></div>
             </div>
           </div>
-          <div class="laptop-base"><div class="laptop-keys"></div><div class="laptop-trackpad"></div></div>
-          <div class="laptop-edge"></div>
+          <div class="laptop-base"><div class="laptop-keys"></div><div class="laptop-trackpad"></div><div class="laptop-edge"></div></div>
+          </div>
+          </div>
+          <p class="laptop-status" role="status">3D-Ansicht wird geladen …</p>
         </div>
       </div>
-      <div class="hero-bottom"><span>STRATEGIE · GESTALTUNG · UMSETZUNG</span><span>WEITER ZU DEN LEISTUNGEN ↓</span></div>
+      <div class="hero-bottom"><span>ERSTGESPRÄCH: 30 MINUTEN, KOSTENLOS</span><span>WEITER ZU DEN LEISTUNGEN ↓</span></div>
     </section>
 
     <div class="ticker" aria-hidden="true">
@@ -90,69 +98,69 @@
     </div>
 
     <section class="section container intro" aria-labelledby="intro-title">
-      <div class="section-label"><span>01 / DIE IDEE</span><span class="label-line"></span></div>
+      <div class="section-label"><span>DIE IDEE</span><span class="label-line"></span></div>
       <div class="intro-content">
         <h2 id="intro-title">Was du sagst, zeigst und anbietest, sollte <span>zusammenpassen.</span></h2>
-        <div class="intro-story"><p>Oft erzählen Website, Social Media und Gestaltung nicht dieselbe Geschichte. Dann müssen Interessierte erst zusammensuchen, was du anbietest und warum es zu ihnen passt.</p><p>Wir klären zuerst, was dich ausmacht. Daraus entwickeln wir eine klare Gestaltung und Inhalte, die im Alltag funktionieren.</p></div>
+        <div class="intro-story"><p>Oft sagen Website, Social-Media-Profil und Gestaltung nicht dasselbe. Dann müssen Interessierte erst zusammensuchen, was du anbietest und warum es zu ihnen passt.</p><p>Wir klären zuerst, was dich ausmacht. Darauf bauen wir Gestaltung und Inhalte auf, und zwar in einem Umfang, den du neben dem Tagesgeschäft schaffst.</p></div>
       </div>
       <div class="principles">
-        <div><div class="principle-top"><span>01 / KLARHEIT</span><svg aria-hidden="true" viewBox="0 0 32 32"><circle cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="4"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4"/></svg></div><strong>Auf den Punkt</strong><p>Dein Angebot in wenigen Worten verständlich erklären.</p></div>
-        <div><div class="principle-top"><span>02 / WIEDERERKENNUNG</span><svg aria-hidden="true" viewBox="0 0 32 32"><rect x="5" y="5" width="10" height="10" rx="2"/><rect x="17" y="5" width="10" height="10" rx="5"/><rect x="5" y="17" width="10" height="10" rx="5"/><rect x="17" y="17" width="10" height="10" rx="2"/></svg></div><strong>Ein Auftritt aus einem Guss</strong><p>Farben, Schriften und Inhalte, die zusammengehören.</p></div>
-        <div><div class="principle-top"><span>03 / NÄCHSTE SCHRITTE</span><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M5 25h22M7 21l6-6 4 4 8-10M20 9h5v5"/></svg></div><strong>Machbar im Alltag</strong><p>Ein klarer Plan, der zu deinen Zielen und Ressourcen passt.</p></div>
+        <div><div class="principle-top"><span>KLARHEIT</span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="22" x2="18" y1="12" y2="12"/><line x1="6" x2="2" y1="12" y2="12"/><line x1="12" x2="12" y1="6" y2="2"/><line x1="12" x2="12" y1="22" y2="18"/></svg></div><strong>Auf den Punkt</strong><p>Dein Angebot in wenigen Worten verständlich erklären.</p></div>
+        <div><div class="principle-top"><span>WIEDERERKENNUNG</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/></svg></div><strong>Ein Auftritt aus einem Guss</strong><p>Farben, Schriften und Inhalte, die zusammengehören.</p></div>
+        <div><div class="principle-top"><span>NÄCHSTE SCHRITTE</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="5" r="3"/></svg></div><strong>Machbar im Alltag</strong><p>Ein Plan, der zu deinen Zielen, deiner Zeit und deinem Budget passt.</p></div>
       </div>
     </section>
 
     <section id="leistungen" class="section section-dark">
       <div class="container">
-        <div class="section-label"><span>02 / WAS WIR TUN</span><span class="label-line"></span></div>
+        <div class="section-label"><span>WAS WIR TUN</span><span class="label-line"></span></div>
         <div class="section-heading">
           <h2>Von der Strategie bis<br><span>zur Website.</span></h2>
-          <p>Du brauchst eine klare Positionierung, ein neues Erscheinungsbild oder eine Website? Wir setzen dort an, wo du gerade stehst.</p>
+          <p>Du brauchst eine schärfere Positionierung, ein neues Erscheinungsbild oder eine Website? Wir setzen dort an, wo du gerade stehst.</p>
         </div>
         <div class="services">
-          <article class="service-card"><div class="service-top"><span>01 / ANALYSE</span><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="14" cy="14" r="8"/><path d="m20 20 6 6M10 14h8M14 10v8"/></svg></div></div><h3>Brand-Analyse</h3><p>Ein Blick auf Marke, Zielgruppe, Wettbewerb und Website. Du bekommst eine klare Einschätzung und konkrete nächste Schritte.</p><div class="tags"><span>POSITIONIERUNG</span><span>BESTANDSAUFNAHME</span></div></article>
-          <article class="service-card"><div class="service-top"><span>02 / STRATEGIE</span><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="5"/><path d="m16 16 8-8M20 8h4v4"/></svg></div></div><h3>Strategie</h3><p>Wir schärfen dein Angebot und legen fest, wen du ansprechen willst, welche Botschaft hängen bleiben soll und welche Kanäle sinnvoll sind.</p><div class="tags"><span>MARKENSTRATEGIE</span><span>NÄCHSTE SCHRITTE</span></div></article>
-          <article class="service-card"><div class="service-top"><span>03 / CONTENT</span><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="6" y="6" width="20" height="20" rx="3"/><path d="M6 12h20M12 4v4M20 4v4M11 17h4M11 21h10"/></svg></div></div><h3>Content-Planung</h3><p>Themen, Formate und ein Redaktionsplan – damit du nicht jeden Monat wieder bei null anfängst.</p><div class="tags"><span>SOCIAL MEDIA</span><span>REDAKTIONSPLAN</span></div></article>
-          <article class="service-card"><div class="service-top"><span>04 / DIGITAL</span><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="19" rx="3"/><path d="M4 12h24M9 9h.01M12 9h.01M12 30h8M16 25v5"/></svg></div></div><h3>Webdesign</h3><p>Eine Website, die dein Angebot verständlich erklärt, auf dem Handy funktioniert und den Kontakt einfach macht.</p><div class="tags"><span>WEBSITE</span><span>KLARE STRUKTUR</span></div></article>
-          <article class="service-card"><div class="service-top"><span>05 / IDENTITÄT</span><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="m16 4 3.2 7.8L27 15l-7.8 3.2L16 26l-3.2-7.8L5 15l7.8-3.2L16 4ZM24 23l1 2.5L28 27l-3 1-1 2.5-1-2.5-3-1 3-1.5 1-2.5Z"/></svg></div></div><h3>Logo &amp; Branding</h3><p>Vom überarbeiteten Logo bis zum visuellen System: Farben, Schriften und Regeln für einen stimmigen Auftritt.</p><div class="tags"><span>LOGO</span><span>VISUELLE IDENTITÄT</span></div></article>
-          <article class="service-card service-featured"><div class="service-top"><span>06 / BEGLEITUNG</span><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 25h22M8 21l6-6 4 4 8-10M21 9h5v5"/></svg></div></div><h3>Scaling-Retainer</h3><p>Wir bleiben dran: Inhalte planen, Website weiterentwickeln und den Auftritt an neue Ziele anpassen.</p><div class="tags"><span>LAUFENDE BETREUUNG</span><span>WEITERENTWICKLUNG</span></div></article>
+          <article class="service-card"><div class="service-top"><span>ANALYSE</span><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></div></div><h3>Brand-Analyse</h3><p>Wir prüfen Marke, Zielgruppe, Wettbewerb und Website. Du bekommst einen Report mit 15–20 Seiten und konkrete nächste Schritte.</p><div class="tags"><span>POSITIONIERUNG</span><span>BESTANDSAUFNAHME</span></div></article>
+          <article class="service-card"><div class="service-top"><span>STRATEGIE</span><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div></div><h3>Strategie</h3><p>Wir schärfen dein Angebot und legen fest, wen du ansprechen willst, welche Botschaft hängen bleiben soll und welche Kanäle sinnvoll sind.</p><div class="tags"><span>MARKENSTRATEGIE</span><span>NÄCHSTE SCHRITTE</span></div></article>
+          <article class="service-card"><div class="service-top"><span>CONTENT</span><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/></svg></div></div><h3>Content-Planung</h3><p>Themen, Formate und ein Redaktionsplan – damit du nicht jeden Monat wieder bei null anfängst.</p><div class="tags"><span>SOCIAL MEDIA</span><span>REDAKTIONSPLAN</span></div></article>
+          <article class="service-card"><div class="service-top"><span>DIGITAL</span><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14v4"/><path d="M18 5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h7"/><path d="M7 18h4"/><rect x="15" y="9" width="7" height="12" rx="2"/></svg></div></div><h3>Webdesign</h3><p>Eine Website, die dein Angebot verständlich erklärt, auf dem Handy funktioniert und den Kontakt einfach macht.</p><div class="tags"><span>WEBSITE</span><span>KLARE STRUKTUR</span></div></article>
+          <article class="service-card"><div class="service-top"><span>IDENTITÄT</span><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></svg></div></div><h3>Logo &amp; Branding</h3><p>Wir überarbeiten dein bestehendes Logo oder entwickeln ein ganzes visuelles System mit Farben, Schriften und Regeln für deren Einsatz.</p><div class="tags"><span>LOGO</span><span>VISUELLE IDENTITÄT</span></div></article>
+          <article class="service-card service-featured"><div class="service-top"><span>BEGLEITUNG</span><div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></svg></div></div><h3>Scaling-Retainer</h3><p>Wir planen laufend Inhalte, entwickeln die Website weiter und passen den Auftritt an neue Ziele an. Ab 2.900 € im Monat.</p><div class="tags"><span>LAUFENDE BETREUUNG</span><span>WEITERENTWICKLUNG</span></div></article>
         </div>
       </div>
     </section>
 
     <section class="section container work" aria-labelledby="work-title">
-      <div class="section-label"><span>03 / EINBLICK IN UNSEREN CONTENT</span><span class="label-line"></span></div>
+      <div class="section-label"><span>EINBLICK IN UNSEREN CONTENT</span><span class="label-line"></span></div>
       <div class="section-heading">
         <h2 id="work-title">Einblicke aus<br><span>unserem Studio.</span></h2>
         <p>Eigene Konzeptarbeiten, keine Kundenprojekte. Sie zeigen, wie aus einer Markenidee ein Social-Post und ein digitaler Auftritt werden.</p>
       </div>
       <div class="work-grid">
-        <figure><img src="assets/content-idee.jpg" alt="Eigener Social-Media-Konzeptentwurf: Eine Markenidee beginnt mit einem Gedanken." width="600" height="900" loading="lazy"><figcaption><span>01 / KONZEPT</span><strong>Eine Idee nimmt Form an</strong></figcaption></figure>
+        <figure><img src="assets/content-idee.jpg" alt="Eigener Social-Media-Konzeptentwurf: Eine Markenidee beginnt mit einem Gedanken." width="600" height="900" loading="lazy"><figcaption><span>01 / KONZEPT</span><strong>Entwurf für einen Social-Post</strong></figcaption></figure>
         <figure><img src="assets/content-design.jpg" alt="Eigener Marken-Konzeptentwurf mit Website, Social-Media-Ansichten und visueller Identität." width="600" height="900" loading="lazy"><figcaption><span>02 / UMSETZUNG</span><strong>Marke auf Website &amp; Social Media</strong></figcaption></figure>
-        <div class="work-note"><span class="work-spark" aria-hidden="true">✦</span><p class="work-label">KONZEPTARBEIT AUS UNSEREM STUDIO</p><h3>Eine Idee. <span>Ein klarer Auftritt.</span></h3><p>Mehr eigene Entwürfe und Einblicke in unsere Arbeit findest du auf TikTok und Instagram.</p><div class="work-social-links"><a class="price-link" href="https://www.tiktok.com/@spow.buiz" target="_blank" rel="noopener noreferrer" aria-label="Mehr Einblicke auf TikTok (öffnet sich in einem neuen Tab)"><span class="price-link-label"><img class="social-icon" src="assets/tiktok.svg" alt="">TikTok</span></a><a class="price-link" href="https://www.instagram.com/spow.buiz" target="_blank" rel="noopener noreferrer" aria-label="Mehr Einblicke auf Instagram (öffnet sich in einem neuen Tab)"><span class="price-link-label"><img class="social-icon" src="assets/instagram.svg" alt="">Instagram</span></a></div></div>
+        <div class="work-note"><span class="work-spark" aria-hidden="true">✦</span><p class="work-label">KONZEPTARBEIT AUS UNSEREM STUDIO</p><h3>Mehr Entwürfe <span>auf Social Media.</span></h3><p>Weitere eigene Konzeptarbeiten und Einblicke in unsere Arbeit zeigen wir auf TikTok und Instagram.</p><div class="work-social-links"><a class="price-link" href="https://www.tiktok.com/@spow.buiz" target="_blank" rel="noopener noreferrer" aria-label="Mehr Einblicke auf TikTok (öffnet sich in einem neuen Tab)"><span class="price-link-label"><img class="social-icon" src="assets/tiktok.svg" alt="">TikTok</span></a><a class="price-link" href="https://www.instagram.com/spow.buiz" target="_blank" rel="noopener noreferrer" aria-label="Mehr Einblicke auf Instagram (öffnet sich in einem neuen Tab)"><span class="price-link-label"><img class="social-icon" src="assets/instagram.svg" alt="">Instagram</span></a></div></div>
       </div>
     </section>
 
     <section id="ablauf" class="section container">
-      <div class="section-label"><span>04 / UNSER PROZESS</span><span class="label-line"></span></div>
+      <div class="section-label"><span>UNSER PROZESS</span><span class="label-line"></span></div>
       <div class="section-heading">
-        <h2>Von der ersten Frage<br><span>bis zum fertigen Auftritt.</span></h2>
-        <p>In vier Schritten wird aus deinem Anliegen ein konkreter Plan – und daraus ein Auftritt, der zu deinem Angebot passt.</p>
+        <h2>Vier Schritte<br><span>zum fertigen Auftritt.</span></h2>
+        <p>Wir starten mit einem kostenlosen Gespräch von 30 Minuten. Was danach umgesetzt wird, halten wir vorher in einem individuellen Angebot fest.</p>
       </div>
       <div class="process">
         <article><span class="process-number">01</span><p class="process-name">AUSGANGSLAGE &amp; ZIELE</p><h3>Erst verstehen.</h3><p>Was bietest du an, wen willst du erreichen und was soll sich ändern? Damit starten wir.</p></article>
         <article><span class="process-number">02</span><p class="process-name">POSITIONIERUNG &amp; PLAN</p><h3>Dann ausrichten.</h3><p>Wir schärfen deine Botschaft und legen fest, welche Gestaltung und Kanäle zu deinem Vorhaben passen.</p></article>
-        <article><span class="process-number">03</span><p class="process-name">GESTALTUNG &amp; UMSETZUNG</p><h3>Gemeinsam machen.</h3><p>Wir entwickeln dein Erscheinungsbild, deine Website oder deinen Content-Plan – Schritt für Schritt.</p></article>
+        <article><span class="process-number">03</span><p class="process-name">GESTALTUNG &amp; UMSETZUNG</p><h3>Gemeinsam machen.</h3><p>Wir entwickeln dein Erscheinungsbild, deine Website oder deinen Content-Plan und stimmen die Zwischenstände mit dir ab.</p></article>
         <article><span class="process-number">04</span><p class="process-name">VERÖFFENTLICHEN &amp; LERNEN</p><h3>Danach dranbleiben.</h3><p>Wenn du möchtest, begleiten wir dich weiter und passen den Auftritt an das an, was sich in der Praxis zeigt.</p></article>
       </div>
     </section>
 
     <section id="preise" class="section section-dark">
       <div class="container">
-        <div class="section-label"><span>05 / PREISE</span><span class="label-line"></span></div>
+        <div class="section-label"><span>PREISE</span><span class="label-line"></span></div>
         <div class="section-heading">
-          <h2>Leistungen und<br><span>klare Preise.</span></h2>
-          <p>Die wichtigsten Pakete auf einen Blick. Wenn dein Vorhaben nicht genau hineinpasst, besprechen wir den Umfang persönlich.</p>
+          <h2>Pakete und Preise<br><span>im Überblick.</span></h2>
+          <p>Passt dein Vorhaben in keines der Pakete, besprechen wir den Umfang persönlich.</p>
         </div>
         <div class="pricing">
           <article class="price-card"><span class="price-category">DER EINSTIEG</span><h3>Brand-Analyse</h3><p>Marken-, Wettbewerbs- und Social-Audit mit 15–20 Seiten Report und 60 Minuten Ergebnispräsentation.</p><div class="price">490 € <small>einmalig · Brand-Analyse</small></div><details class="price-detail"><summary>Weitere Option</summary><p>Plus: 990 € – zusätzlich Zielgruppen-Persona, 20 Hooks und 90-Tage-Roadmap.</p></details><a class="price-link" href="#kontakt" data-topic="Brand-Analyse" aria-label="Brand-Analyse anfragen">Projekt anfragen <span aria-hidden="true">↗</span></a></article>
@@ -166,7 +174,7 @@
 
     <section id="kontakt" class="contact-section container">
       <div class="contact-glow" aria-hidden="true"></div>
-      <div class="section-label"><span>06 / KONTAKT</span><span class="label-line"></span></div>
+      <div class="section-label"><span>KONTAKT</span><span class="label-line"></span></div>
       <p class="contact-kicker">EIN ERSTGESPRÄCH, OHNE VERPFLICHTUNG.</p>
       <h2>Lass uns über<br><span>dein Projekt sprechen.</span></h2>
       <p>Im kostenlosen 30-Minuten-Gespräch klären wir, was du vorhast und ob wir dir dabei helfen können.</p>
@@ -199,8 +207,8 @@
 
   <footer>
     <div class="container footer-inner">
-      <a class="footer-brand" href="#start">SPOW <span>BUIZ</span><small>MARKE. WEB. CONTENT.</small></a>
-      <p>Marke. Website. Content.</p>
+      <a class="footer-brand" href="#start">SPOW <span>BUIZ</span><small>MARKE &amp; DIGITAL</small></a>
+      <p>Markenstrategie, Branding und Webdesign für Selbstständige, kleine Unternehmen und Creator:innen.</p>
       <nav class="footer-links" aria-label="Rechtliches und Social Media">
         <a href="impressum.html">Impressum</a>
         <a href="datenschutz.html">Datenschutz</a>
@@ -239,5 +247,6 @@
     <button class="chat-toggle" type="button" aria-expanded="false" aria-controls="chat-panel"><span aria-hidden="true">✦</span> Fragen? <span class="chat-toggle-arrow" aria-hidden="true">↗</span></button>
   </aside>
   <script src="script.js"></script>
+  <script src="assets/laptop-3d.js" defer></script>
 </body>
 </html>

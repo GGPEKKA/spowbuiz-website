@@ -1,3 +1,38 @@
+const siteHeader = document.querySelector('.site-header');
+const navToggle = siteHeader.querySelector('.nav-toggle');
+const siteNav = document.getElementById('site-nav');
+
+function updateHeader() {
+  siteHeader.classList.toggle('is-scrolled', window.scrollY > 12);
+}
+function setMenuOpen(open) {
+  siteHeader.classList.toggle('menu-open', open);
+  navToggle.setAttribute('aria-expanded', String(open));
+}
+updateHeader();
+window.addEventListener('scroll', updateHeader, { passive: true });
+navToggle.addEventListener('click', () => setMenuOpen(!siteHeader.classList.contains('menu-open')));
+siteNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenuOpen(false)));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && siteHeader.classList.contains('menu-open')) {
+    setMenuOpen(false);
+    navToggle.focus();
+  }
+});
+document.addEventListener('click', event => {
+  if (siteHeader.classList.contains('menu-open') && !siteHeader.contains(event.target)) setMenuOpen(false);
+});
+
+// Mark the navigation link of the section currently in view.
+const navLinks = [...siteNav.querySelectorAll('a[href^="#"]')];
+const sectionObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    navLinks.forEach(link => link.classList.toggle('is-active', link.getAttribute('href') === `#${entry.target.id}`));
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('main > section').forEach(section => sectionObserver.observe(section));
+
 document.getElementById('year').textContent = new Date().getFullYear();
 
 const contactForm = document.getElementById('contact-form');

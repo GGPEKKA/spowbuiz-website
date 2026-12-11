@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "scripts": {
+    "build:laptop": "esbuild laptop-3d.js --bundle --minify --outfile=assets/laptop-3d.js"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
