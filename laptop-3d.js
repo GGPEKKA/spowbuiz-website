@@ -1,12 +1,14 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 const laptop = document.querySelector('.laptop');
 const art = document.querySelector('.hero-art');
 const status = laptop.querySelector('.laptop-status');
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const modelUrl = new URL('macbook-pro.glb', document.currentScript.src).href;
+// Compressed with gltf-transform (meshopt geometry, WebP textures); needs MeshoptDecoder.
+const modelUrl = new URL('macbook-pro-opt.glb', document.currentScript.src).href;
 const clamp = THREE.MathUtils.clamp;
 // Lid angle (radians) at which the supplied model is fully closed.
 const LID_CLOSED = 1.8;
@@ -162,7 +164,7 @@ if (renderer) {
     if (animate) requestRender();
   }
 
-  new GLTFLoader().load(modelUrl, gltf => {
+  new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(modelUrl, gltf => {
     // The node names and hinge coordinates are specific to the supplied model.
     const screen = gltf.scene.getObjectByName('tfTbkkzhxqpKRgC');
     const lidGroup = gltf.scene.getObjectByName('RcexTyyhpuJYATQ');

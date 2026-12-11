@@ -15,3 +15,15 @@ npm.cmd run build:laptop
 ```
 
 Das erzeugte Skript und das Modell liegen im Ordner [assets](assets).
+
+## 3D-Modell
+
+`assets/macbook-pro-opt.glb` ist mit gltf-transform komprimiert (Meshopt-Geometrie,
+WebP-Texturen, 1,2 MB statt 10,8 MB). Das Original liegt in der Git-Historie.
+Bei einem neuen Modell erneut komprimieren; die Knotennamen für Bildschirm und
+Deckel in `laptop-3d.js` müssen erhalten bleiben:
+
+```powershell
+npx @gltf-transform/cli optimize modell.glb assets/macbook-pro-opt.glb --compress meshopt --texture-compress webp --join false --flatten false --instance false --simplify false
+```
+
