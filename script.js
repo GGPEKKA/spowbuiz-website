@@ -52,19 +52,19 @@ contactForm.addEventListener('submit', async event => {
   contactStatus.classList.remove('is-error');
   if (location.protocol === 'file:') {
     contactStatus.classList.add('is-error');
-    contactStatus.textContent = 'Das Formular funktioniert nach der Einrichtung auf der veröffentlichten Website. Bitte schreib uns direkt per E-Mail.';
+    contactStatus.textContent = 'Das Formular funktioniert nach der Einrichtung auf der veröffentlichten Website. Bitte schreiben Sie uns direkt per E-Mail.';
     return;
   }
   const accessKey = contactForm.elements.access_key.value.trim();
   if (!accessKey || accessKey === 'WEB3FORMS_ACCESS_KEY_EINFUEGEN') {
     contactStatus.classList.add('is-error');
-    contactStatus.textContent = 'Das Kontaktformular ist noch nicht eingerichtet. Bitte schreib uns direkt per E-Mail.';
+    contactStatus.textContent = 'Das Kontaktformular ist noch nicht eingerichtet. Bitte schreiben Sie uns direkt per E-Mail.';
     return;
   }
 
   contactForm.elements.subject.value = `Neue Anfrage: ${contactTopic.value}`;
   contactSubmit.disabled = true;
-  contactStatus.textContent = 'Deine Anfrage wird übermittelt …';
+  contactStatus.textContent = 'Ihre Anfrage wird übermittelt …';
   try {
     const response = await fetch(contactForm.action, {
       method: 'POST',
@@ -77,15 +77,15 @@ contactForm.addEventListener('submit', async event => {
     }
     if (!response.ok || !result.success) {
       contactStatus.classList.add('is-error');
-      contactStatus.textContent = 'Die Anfrage konnte nicht versendet werden. Bitte schreib uns direkt per E-Mail.';
+      contactStatus.textContent = 'Die Anfrage konnte nicht versendet werden. Bitte schreiben Sie uns direkt per E-Mail.';
       return;
     }
     contactForm.reset();
-    contactStatus.textContent = 'Danke! Deine Anfrage wurde übermittelt.';
+    contactStatus.textContent = 'Danke! Ihre Anfrage wurde übermittelt.';
   } catch (error) {
     console.error('Kontaktformular: Anfrage fehlgeschlagen.', error);
     contactStatus.classList.add('is-error');
-    contactStatus.textContent = 'Die Anfrage konnte nicht versendet werden. Bitte schreib uns direkt per E-Mail.';
+    contactStatus.textContent = 'Die Anfrage konnte nicht versendet werden. Bitte schreiben Sie uns direkt per E-Mail.';
   } finally {
     contactSubmit.disabled = false;
   }
@@ -118,25 +118,25 @@ function answerChat(question) {
   const text = question.toLocaleLowerCase('de');
   let answer;
   if (/wie lange|dauer|wann|frist|garantie|vertrag|kündig|kuendig|zahlungs|rechnung|mein projekt|meine idee/.test(text)) {
-    answer = 'Zeitplan, Vertrag oder Rechnung hängen vom Projekt ab. Schreib uns kurz über das Kontaktformular, dann klären wir es konkret.';
+    answer = 'Zeitplan, Vertrag oder Rechnung hängen vom Projekt ab. Schreiben Sie uns kurz über das Kontaktformular, dann klären wir es konkret.';
   } else if (/kontakt|erreich|anfrage|erstgespräch|termin|e-?mail|telefon/.test(text)) {
-    answer = 'Schreib uns über das Formular oder direkt an kontakt.spow.buiz@gmail.com. Das erste Gespräch dauert 30 Minuten und ist kostenlos.';
+    answer = 'Schreiben Sie uns über das Formular oder direkt an kontakt.spow.buiz@gmail.com. Das erste Gespräch dauert 30 Minuten und ist kostenlos.';
   } else if (/preis|kost|budget|teuer|günstig|guenstig|euro|€/.test(text)) {
-    answer = 'Die Preise stehen im Abschnitt „Preise“ und verstehen sich netto zzgl. USt. Wenn dein Vorhaben nicht genau zu einem Paket passt, besprechen wir den Umfang persönlich.';
+    answer = 'Die Preise stehen im Abschnitt „Preise“ und verstehen sich netto zzgl. USt. Wenn Ihr Vorhaben nicht genau zu einem Paket passt, besprechen wir den Umfang persönlich.';
   } else if (/ablauf|prozess|zusammenarbeit|wie (funktioniert|arbeitet|läuft|laeuft|geht)/.test(text)) {
-    answer = 'Wir starten mit deinen Zielen, legen gemeinsam die Richtung fest und setzen den passenden Teil um – von Branding bis Website. Mehr dazu steht unter „Ablauf“.';
+    answer = 'Wir starten mit Ihren Zielen, legen gemeinsam die Richtung fest und setzen den passenden Teil um – von Branding bis Website. Mehr dazu steht unter „Ablauf“.';
   } else if (/webdesign|website|webseite|homepage|one.?pager/.test(text)) {
-    answer = 'Wir gestalten Websites, die dein Angebot verständlich erklären und auf dem Handy genauso gut funktionieren wie am Desktop. Die Pakete stehen unter „Preise“.';
+    answer = 'Wir gestalten Websites, die Ihr Angebot verständlich erklären und auf dem Handy genauso gut funktionieren wie am Desktop. Die Pakete stehen unter „Preise“.';
   } else if (/logo|branding|identität|identitaet|brand identity/.test(text)) {
     answer = 'Bei Logo & Branding reicht das Angebot vom Logo-Refresh bis zum vollständigen visuellen System mit Farben und Schriften. Die Details stehen unter „Preise“.';
   } else if (/content|social media|social-media|redaktionsplan/.test(text)) {
-    answer = 'Je nach Paket bekommst du Themen, Ideen, Texte und einen Redaktionskalender. Die Details findest du unter „Leistungen“ und „Preise“.';
+    answer = 'Je nach Paket bekommen Sie Themen, Ideen, Texte und einen Redaktionskalender. Die Details finden Sie unter „Leistungen“ und „Preise“.';
   } else if (/analyse|audit|strategie|positionierung|roadmap/.test(text)) {
-    answer = 'Wir schauen auf Marke, Zielgruppe, Wettbewerb und deinen bisherigen Auftritt. Daraus leiten wir konkrete nächste Schritte ab.';
-  } else if (/leistung|angebot|macht ihr|bietet ihr|was macht|was bietet|service/.test(text)) {
-    answer = 'Wir unterstützen bei Analyse, Markenstrategie, Content-Planung, Webdesign und Branding – auf Wunsch auch mit laufender Betreuung. Alle Bereiche findest du unter „Leistungen“.';
+    answer = 'Wir schauen auf Marke, Zielgruppe, Wettbewerb und Ihren bisherigen Auftritt. Daraus leiten wir konkrete nächste Schritte ab.';
+  } else if (/leistung|angebot|macht ihr|bietet ihr|machen sie|bieten sie|was macht|was bietet|service/.test(text)) {
+    answer = 'Wir unterstützen bei Analyse, Markenstrategie, Content-Planung, Webdesign und Branding – auf Wunsch auch mit laufender Betreuung. Alle Bereiche finden Sie unter „Leistungen“.';
   } else {
-    answer = 'Dazu habe ich hier keine passende Antwort. Schreib uns über das Kontaktformular – dann meldet sich unser Team persönlich.';
+    answer = 'Dazu gibt es hier keine passende Antwort. Schreiben Sie uns über das Kontaktformular, dann meldet sich unser Team persönlich.';
   }
   addChatMessage(question, 'question');
   addChatMessage(answer, 'answer');

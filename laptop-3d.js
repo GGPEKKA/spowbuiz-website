@@ -52,9 +52,9 @@ function createAdvertisement() {
   ctx.fillText('MARKE  /  WEBSITE  /  CONTENT', 76, 180);
   ctx.fillStyle = '#f7f3fa';
   ctx.font = '700 88px Arial, sans-serif';
-  ctx.fillText('Deine Marke.', 76, 308);
+  ctx.fillText('Ihre Marke.', 76, 308);
   ctx.fillStyle = '#c79eff';
-  ctx.fillText('Dein Auftritt.', 76, 414);
+  ctx.fillText('Ihr Auftritt.', 76, 414);
   ctx.fillStyle = '#d5cadb';
   ctx.font = '28px Arial, sans-serif';
   ctx.fillText('Strategie und Design, die zusammenpassen.', 79, 483);
