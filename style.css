@@ -322,5 +322,11 @@ footer{border-top:1px solid var(--line)}
 .navigation{left:0;width:auto;top:calc(100% + 4px)}
 html{scroll-padding-top:80px}
 }
+/* PC: the bar stays fully transparent, also while scrolling; only the menu panel is glass */
+@media(min-width:821px){.site-header.is-scrolled::before,.site-header.is-solid::before,.site-header.menu-open::before{background:transparent;border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* Without JavaScript the menu button cannot work: show the links instead */
+html:not(.js) .nav-toggle{display:none}
+html:not(.js) .navigation{position:static;width:auto;flex-direction:row;gap:20px;padding:0;border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;opacity:1;visibility:visible;transform:none}
+html:not(.js) .navigation a{padding:8px 0;border:0;font-size:14px}
 @media(max-width:360px){.brand-name{font-size:13px}.nav-cta{padding:0 11px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.site-header::before,.navigation,.menu-open .navigation,.navigation a,.nav-toggle-bars,.nav-toggle-bars::before{transition:none}.navigation{transform:none}}
